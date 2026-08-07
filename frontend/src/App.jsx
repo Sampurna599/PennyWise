@@ -1,72 +1,48 @@
-import Navbar from "./components/Navbar";
-import Sidebar from "./components/Sidebar";
-import DashboardCard from "./components/DashboardCard";
-import ExpenseForm from "./components/ExpenseForm";
-import ExpenseTable from "./components/ExpenseTable";
-import RecentTransactions from "./components/RecentTransactions";
-import CategoryChart from "./components/CategoryChart";
-import MonthlyChart from "./components/MonthlyChart";
-import UploadBill from "./components/UploadBill";
+import { Routes, Route, Navigate } from "react-router-dom";
+
+import MainLayout from "./components/layout/MainLayout";
+
+// Pages
+import Dashboard from "./pages/Dashboard";
+
+// Uncomment these after you create the files
+// import Login from "./pages/Login";
+// import Register from "./pages/Register";
+// import Expenses from "./pages/Expenses";
+// import Reports from "./pages/Reports";
+// import Bills from "./pages/Bills";
+// import Settings from "./pages/Settings";
+// import Profile from "./pages/Profile";
 
 function App() {
   return (
-    <div className="flex bg-gray-100 min-h-screen">
+    <Routes>
 
-      <Sidebar />
+      {/* Redirect */}
+      <Route path="/" element={<Navigate to="/dashboard" replace />} />
 
-      <div className="flex-1">
+      {/* Public Pages */}
+      {/* <Route path="/login" element={<Login />} /> */}
+      {/* <Route path="/register" element={<Register />} /> */}
 
-        <Navbar />
+      {/* Protected Layout */}
+      <Route element={<MainLayout />}>
 
-        <div className="p-6 space-y-6">
+        <Route path="/dashboard" element={<Dashboard />} />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Uncomment after creating these pages */}
 
-            <DashboardCard
-              title="Total Balance"
-              amount="50,000"
-              type="balance"
-            />
+        {/*
+        <Route path="/expenses" element={<Expenses />} />
+        <Route path="/reports" element={<Reports />} />
+        <Route path="/bills" element={<Bills />} />
+        <Route path="/settings" element={<Settings />} />
+        <Route path="/profile" element={<Profile />} />
+        */}
 
-            <DashboardCard
-              title="Income"
-              amount="80,000"
-              type="income"
-            />
+      </Route>
 
-            <DashboardCard
-              title="Expenses"
-              amount="30,000"
-              type="expense"
-            />
-
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
-            <ExpenseForm />
-
-            <RecentTransactions />
-
-          </div>
-
-          <ExpenseTable />
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
-            <CategoryChart />
-
-            <MonthlyChart />
-
-          </div>
-
-          <UploadBill />
-
-        </div>
-
-      </div>
-
-    </div>
+    </Routes>
   );
 }
 
