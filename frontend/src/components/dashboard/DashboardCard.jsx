@@ -13,20 +13,14 @@ function DashboardCard({
         y: -5,
         scale: 1.02,
       }}
-      className="
-        bg-white
-        rounded-3xl
-        p-6
-        shadow-lg
-        border
-        border-gray-100
-        transition-all
-      "
+      transition={{
+        duration: 0.2,
+      }}
+      className="bg-white rounded-3xl p-6 shadow-lg border border-gray-100"
     >
       <div className="flex justify-between items-center">
 
         <div>
-
           <p className="text-gray-500 text-sm">
             {title}
           </p>
@@ -41,13 +35,12 @@ function DashboardCard({
           <p className="text-green-500 mt-2 font-medium">
             {change}
           </p>
-
         </div>
 
         <div
           className="w-16 h-16 rounded-2xl flex items-center justify-center"
           style={{
-            background: `${color}20`,
+            backgroundColor: `${color}20`,
           }}
         >
           {icon}
