@@ -10,16 +10,19 @@ import Reports from "./pages/Reports";
 import Bills from "./pages/Bills";
 import Settings from "./pages/Settings";
 import Profile from "./pages/Profile";
+import ForgotPassword from "./pages/ForgotPassword";
 
 function App() {
   return (
     <Routes>
 
+      {/* Default route */}
       <Route
         path="/"
         element={<Navigate to="/login" replace />}
       />
 
+      {/* Authentication pages */}
       <Route
         path="/login"
         element={<Login />}
@@ -30,6 +33,7 @@ function App() {
         element={<Register />}
       />
 
+      {/* Main application */}
       <Route element={<MainLayout />}>
 
         <Route
@@ -63,8 +67,16 @@ function App() {
         />
 
       </Route>
-      <Route path="/dashboard" element={<Dashboard />} />
-<Route path="/expenses" element={<Expenses />} />
+
+      {/* Unknown routes */}
+      <Route
+        path="*"
+        element={<Navigate to="/dashboard" replace />}
+      />
+      <Route
+        path="/forgot-password"
+        element={<ForgotPassword />}
+      />
 
     </Routes>
   );
