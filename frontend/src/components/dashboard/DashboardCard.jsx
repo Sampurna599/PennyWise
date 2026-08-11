@@ -1,53 +1,65 @@
-import { motion } from "framer-motion";
+import { ArrowUpRight, ArrowDownRight } from "lucide-react";
 
 function DashboardCard({
   title,
-  value,
-  change,
+  amount,
   icon,
-  color = "#6D5DFC",
+  trend,
+  trendType = "up",
 }) {
+  const TrendIcon =
+    trendType === "up" ? ArrowUpRight : ArrowDownRight;
+
   return (
-    <motion.div
-      whileHover={{
-        y: -5,
-        scale: 1.02,
-      }}
-      transition={{
-        duration: 0.2,
-      }}
-      className="bg-white rounded-3xl p-6 shadow-lg border border-gray-100"
-    >
-      <div className="flex justify-between items-center">
+    <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
 
-        <div>
-          <p className="text-gray-500 text-sm">
-            {title}
-          </p>
+      {/* Top Section */}
+      <div className="flex items-center justify-between">
 
-          <h2
-            className="text-3xl font-bold mt-3"
-            style={{ color }}
-          >
-            {value}
-          </h2>
+        <p className="text-sm font-medium text-gray-500">
+          {title}
+        </p>
 
-          <p className="text-green-500 mt-2 font-medium">
-            {change}
-          </p>
-        </div>
-
-        <div
-          className="w-16 h-16 rounded-2xl flex items-center justify-center"
-          style={{
-            backgroundColor: `${color}20`,
-          }}
-        >
+        <div className="w-11 h-11 rounded-xl bg-purple-100 flex items-center justify-center text-[#5B4CF0]">
           {icon}
         </div>
 
       </div>
-    </motion.div>
+
+      {/* Amount */}
+      <h2 className="text-2xl font-bold text-gray-800 mt-4">
+        {amount}
+      </h2>
+
+      {/* Trend */}
+      <div className="flex items-center gap-1 mt-3">
+
+        <TrendIcon
+          size={16}
+          className={
+            trendType === "up"
+              ? "text-green-500"
+              : "text-red-500"
+          }
+        />
+
+        <span
+          className={`text-sm font-medium ${
+            trendType === "up"
+              ? "text-green-500"
+              : "text-red-500"
+          }`}
+        >
+          {trend}
+        </span>
+
+        <span className="text-sm text-gray-400">
+          from last month
+        </span>
+
+      </div>
+
+    </div>
   );
 }
 

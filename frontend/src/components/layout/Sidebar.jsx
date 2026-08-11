@@ -6,6 +6,7 @@ import {
   ReceiptText,
   User,
   Settings,
+  Lightbulb,
 } from "lucide-react";
 
 import { NavLink } from "react-router-dom";
@@ -46,12 +47,12 @@ function Sidebar() {
   ];
 
   return (
-    <aside className="w-72 min-h-screen bg-gradient-to-b from-[#5B4CF0] via-[#6C5CE7] to-[#7C4DFF] text-white flex flex-col justify-between shadow-2xl">
+    <aside className="fixed left-0 top-0 z-50 h-screen w-64 bg-[#5B4CF0] text-white flex flex-col justify-between overflow-hidden">
 
       {/* Logo Section */}
-      <div>
 
-        <div className="flex items-center gap-3 px-6 py-8">
+      <div>
+        <div className="flex items-center gap-3 px-6 py-5">
 
           <img
             src={logo}
@@ -60,7 +61,6 @@ function Sidebar() {
           />
 
           <div>
-
             <h1 className="text-2xl font-bold tracking-wide">
               PennyWise
             </h1>
@@ -68,17 +68,15 @@ function Sidebar() {
             <p className="text-sm text-purple-200">
               Smart Finance
             </p>
-
           </div>
 
         </div>
 
         {/* Navigation */}
 
-        <nav className="mt-4 px-4 flex flex-col gap-2">
+        <nav className="mt-2 px-4 flex flex-col gap-1.5">
 
           {menuItems.map((item) => {
-
             const Icon = item.icon;
 
             return (
@@ -86,7 +84,7 @@ function Sidebar() {
                 key={item.name}
                 to={item.path}
                 className={({ isActive }) =>
-                  `flex items-center gap-4 px-5 py-3 rounded-2xl transition-all duration-300 ${
+                  `flex items-center gap-4 px-5 py-2.5 rounded-2xl transition-all duration-300 ${
                     isActive
                       ? "bg-white text-[#5B4CF0] shadow-lg"
                       : "text-white hover:bg-white/15"
@@ -98,38 +96,34 @@ function Sidebar() {
                 <span className="font-medium">
                   {item.name}
                 </span>
-
               </NavLink>
             );
-
           })}
 
         </nav>
-
       </div>
 
-      {/* Penny Tip */}
+      {/* Penny's Tip */}
+      {/* Penny's Tip */}
 
       <div className="p-5">
+         <div className="bg-white/10 backdrop-blur-md rounded-3xl p-4 border border-white/10">
 
-        <div className="bg-white/10 backdrop-blur-md rounded-3xl p-5 border border-white/10">
+            <div className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center mb-3">
+               <Lightbulb size={20} />
+            </div>
 
-          <div className="text-3xl mb-3">
-            💡
-          </div>
+            <h3 className="font-bold text-lg">
+              Penny's Tip
+            </h3>
 
-          <h3 className="font-bold text-lg">
-            Penny's Tip
-          </h3>
-
-          <p className="text-sm text-purple-100 mt-2 leading-6">
-            Save a little every day.
-            Tiny habits today become financial freedom tomorrow.
-          </p>
+             <p className="text-sm text-purple-100 mt-2 leading-5">
+                Save a little every day.
+                Tiny habits today become financial freedom tomorrow.
+            </p>
 
         </div>
-
-      </div>
+     </div>
 
     </aside>
   );

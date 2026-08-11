@@ -1,5 +1,3 @@
-import { expenses } from "../../data/expenses";
-
 import {
   BarChart,
   Bar,
@@ -10,111 +8,60 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
+const data = [
+  { month: "Jan", income: 30000, expenses: 18000 },
+  { month: "Feb", income: 35000, expenses: 21000 },
+  { month: "Mar", income: 32000, expenses: 16000 },
+  { month: "Apr", income: 38000, expenses: 24000 },
+  { month: "May", income: 35000, expenses: 19000 },
+  { month: "Jun", income: 40000, expenses: 22000 },
+];
+
 function MonthlyChart() {
-  // Group expenses by month
-  const monthlyTotals = {};
-
-  expenses.forEach((expense) => {
-    const date = new Date(expense.date);
-
-    const month = date.toLocaleString("en-US", {
-      month: "short",
-    });
-
-    if (!monthlyTotals[month]) {
-      monthlyTotals[month] = 0;
-    }
-
-    monthlyTotals[month] += expense.amount;
-  });
-
-  // Convert object into chart data
-  const data = Object.entries(monthlyTotals).map(
-    ([month, amount]) => ({
-      month,
-      amount,
-    })
-  );
-
   return (
-    <div className="bg-white rounded-3xl border border-gray-100 shadow-sm p-6">
+    <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
 
-      {/* Header */}
-
-      <div className="mb-4">
-
-        <h2 className="text-xl font-bold text-gray-800">
-          Monthly Overview
+      <div className="mb-6">
+        <h2 className="text-lg font-semibold text-gray-800">
+          Income vs Expenses
         </h2>
 
         <p className="text-sm text-gray-500 mt-1">
-          Your spending over time
+          Monthly financial overview
         </p>
-
       </div>
 
-
-      {/* Chart */}
-
       <div className="w-full h-[320px]">
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart data={data}>
 
-        {data.length > 0 ? (
+            <CartesianGrid
+              strokeDasharray="3 3"
+              vertical={false}
+            />
 
-          <ResponsiveContainer width="100%" height="100%">
+            <XAxis dataKey="month" />
 
-            <BarChart
-              data={data}
-              margin={{
-                top: 10,
-                right: 10,
-                left: 0,
-                bottom: 10,
-              }}
-            >
+            <YAxis />
 
-              <CartesianGrid
-                strokeDasharray="3 3"
-                vertical={false}
-                stroke="#E5E7EB"
-              />
+            <Tooltip />
 
-              <XAxis
-                dataKey="month"
-                axisLine={false}
-                tickLine={false}
-              />
+            <Bar
+              dataKey="income"
+              name="Income"
+              fill="#5B4CF0"
+              radius={[6, 6, 0, 0]}
+            />
 
-              <YAxis
-                axisLine={false}
-                tickLine={false}
-                tickFormatter={(value) => `₹${value}`}
-              />
+            <Bar
+              dataKey="expenses"
+              name="Expenses"
+              fill="#F59E0B"
+              radius={[6, 6, 0, 0]}
+            />
 
-              <Tooltip
-                formatter={(value) =>
-                  `₹${Number(value).toLocaleString()}`
-                }
-              />
-
-              <Bar
-                dataKey="amount"
-                name="Expenses"
-                fill="#6D5DFC"
-                radius={[8, 8, 0, 0]}
-              />
-
-            </BarChart>
-
-          </ResponsiveContainer>
-
-        ) : (
-
-          <div className="h-full flex items-center justify-center text-gray-400">
-            No expense data available
-          </div>
-
-        )}
-
+          </BarChart>
+        </ResponsiveContainer>
       </div>
 
     </div>
