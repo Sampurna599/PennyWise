@@ -1,17 +1,20 @@
-import { Link } from "react-router-dom";
-import { ArrowLeft, Mail } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { Mail, ArrowLeft } from "lucide-react";
 import { useState } from "react";
 
 import logo from "../assets/logo.png";
 
 function ForgotPassword() {
+  const navigate = useNavigate();
+
+  const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // Temporary UI behavior.
-    // Password reset API will be connected later.
+    // Temporary frontend behavior.
+    // Password reset email will be connected to Spring Boot later.
     setSubmitted(true);
   };
 
@@ -23,6 +26,8 @@ function ForgotPassword() {
         {/* ================= LEFT SIDE ================= */}
 
         <div className="hidden lg:flex relative overflow-hidden bg-gradient-to-br from-[#5B4CF0] via-[#6C5CE7] to-[#8B5CF6] p-12 text-white">
+
+          {/* Decorative circles */}
 
           <div className="absolute -top-20 -right-20 w-64 h-64 bg-white/10 rounded-full" />
 
@@ -52,34 +57,36 @@ function ForgotPassword() {
 
             </div>
 
-            {/* Message */}
+            {/* Main Message */}
 
             <div className="max-w-md">
 
+              
+
               <h2 className="text-4xl font-bold leading-tight">
-                Don't worry.
+                Don't worry,
                 <br />
-                We've got you covered.
+                Penny's got you.
               </h2>
 
               <p className="mt-5 text-purple-100 text-lg leading-8">
-                Enter your email and we'll help you get
-                back into your PennyWise account.
+                We'll help you get back into your account
+                and continue managing your finances.
               </p>
 
             </div>
 
-            {/* Tip */}
+            {/* Bottom Message */}
 
             <div className="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/10">
 
               <p className="text-sm text-purple-100">
-                Penny's tip
+                💡 Penny's tip
               </p>
 
               <p className="mt-2 font-medium">
                 Keep your account details secure and
-                never share your password with anyone.
+                never share your password.
               </p>
 
             </div>
@@ -117,7 +124,6 @@ function ForgotPassword() {
             </div>
 
             {!submitted ? (
-
               <>
                 {/* Heading */}
 
@@ -127,9 +133,9 @@ function ForgotPassword() {
                     Forgot your password?
                   </h2>
 
-                  <p className="text-gray-500 mt-3 leading-6">
-                    No problem. Enter your email address
-                    and we'll send you a password reset link.
+                  <p className="text-gray-500 mt-3">
+                    Enter your email address and we'll send
+                    you instructions to reset your password.
                   </p>
 
                 </div>
@@ -138,7 +144,7 @@ function ForgotPassword() {
 
                 <form
                   onSubmit={handleSubmit}
-                  className="space-y-6"
+                  className="space-y-5"
                 >
 
                   <div>
@@ -156,6 +162,8 @@ function ForgotPassword() {
 
                       <input
                         type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
                         required
                         className="
@@ -199,55 +207,86 @@ function ForgotPassword() {
                       transition-all
                     "
                   >
-                    Send reset link
+                    Send reset instructions
                   </button>
 
                 </form>
-
               </>
-
             ) : (
+              <>
+                {/* Success State */}
 
-              /* ================= SUCCESS ================= */
+                <div className="text-center">
 
-              <div className="text-center">
+                  <div className="w-16 h-16 mx-auto rounded-2xl bg-purple-50 flex items-center justify-center mb-6">
+                    <Mail
+                      size={30}
+                      className="text-[#6D5DFC]"
+                    />
+                  </div>
 
-                <div className="w-16 h-16 mx-auto rounded-2xl bg-green-50 flex items-center justify-center mb-6">
+                  <h2 className="text-3xl font-bold text-gray-900">
+                    Check your email
+                  </h2>
 
-                  <Mail
-                    size={28}
-                    className="text-green-500"
-                  />
+                  <p className="text-gray-500 mt-3 leading-7">
+                    If an account exists for{" "}
+                    <span className="font-medium text-gray-700">
+                      {email}
+                    </span>
+                    , you'll receive instructions to reset
+                    your password.
+                  </p>
+
+                  <button
+                    type="button"
+                    onClick={() => navigate("/login")}
+                    className="
+                      w-full
+                      h-13
+                      mt-7
+                      rounded-xl
+                      bg-gradient-to-r
+                      from-[#5B4CF0]
+                      to-[#7C4DFF]
+                      text-white
+                      font-semibold
+                      shadow-lg
+                      shadow-purple-500/20
+                      hover:shadow-xl
+                      hover:shadow-purple-500/30
+                      transition-all
+                    "
+                  >
+                    Back to sign in
+                  </button>
 
                 </div>
-
-                <h2 className="text-3xl font-bold text-gray-900">
-                  Check your email
-                </h2>
-
-                <p className="text-gray-500 mt-4 leading-6">
-                  If an account exists with that email,
-                  you'll receive instructions to reset
-                  your password.
-                </p>
-
-              </div>
-
+              </>
             )}
 
             {/* Back to Login */}
 
-            <div className="mt-8 text-center">
-
+            {!submitted && (
               <Link
                 to="/login"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#6D5DFC] hover:underline"
+                className="
+                  flex
+                  items-center
+                  justify-center
+                  gap-2
+                  text-sm
+                  font-medium
+                  text-gray-500
+                  hover:text-[#6D5DFC]
+                  mt-7
+                  transition
+                "
               >
-                <ArrowLeft size={16} />
+                <ArrowLeft size={17} />
                 Back to sign in
               </Link>
-
-            </div>
+            )}
 
             {/* Footer */}
 

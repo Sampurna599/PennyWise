@@ -1,13 +1,134 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap");
+
 @import "tailwindcss";
 
-body{
+@custom-variant dark (&:where(.dark, .dark *));
 
-    margin:0;
 
-    font-family:'Inter',sans-serif;
+/* ========================================
+   PENNYWISE THEME
+======================================== */
 
-    background:var(--background);
+:root {
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #f6f7fb;
+  --border: #e5e4e7;
 
-    color:var(--text);
+  --accent: #5b4cf0;
 
+  --sans: "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+  --heading: "Poppins", system-ui, "Segoe UI", Roboto, sans-serif;
+
+  font-family: var(--sans);
+
+  color: var(--text);
+  background: var(--bg);
+
+  /* PennyWise controls the theme */
+  color-scheme: light;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* ========================================
+   PENNYWISE DARK THEME
+======================================== */
+
+.dark {
+  --text: #c7cbea;
+  --text-h: #ffffff;
+
+  /* Main background */
+  --bg: #0d1230;
+
+  /* Borders */
+  --border: #283267;
+
+  /* Cards */
+  --card: #182152;
+
+  /* Card hover */
+  --card-hover: #11183f;
+
+  /* Neon accents */
+  --accent: #8b5cf6;
+  --accent-bright: #a78bfa;
+  --accent-cyan: #22d3ee;
+
+  color-scheme: dark;
+}
+
+
+/* ========================================
+   GLOBAL
+======================================== */
+
+html,
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--heading);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+
+/* ========================================
+   SCROLLBAR
+======================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c7c7d1;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8b5;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #303b78;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3e4c91;
 }

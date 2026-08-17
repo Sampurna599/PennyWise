@@ -1,5 +1,11 @@
 import { Link, useNavigate } from "react-router-dom";
-import { Mail, Lock, User, Eye, EyeOff } from "lucide-react";
+import {
+  User,
+  Mail,
+  Lock,
+  Eye,
+  EyeOff,
+} from "lucide-react";
 import { useState } from "react";
 
 import logo from "../assets/logo.png";
@@ -10,11 +16,32 @@ function Register() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
+    if (formData.password !== formData.confirmPassword) {
+      alert("Passwords do not match.");
+      return;
+    }
+
     // Temporary navigation.
-    // Backend registration will be connected later.
+    // Real registration will be connected to Spring Boot later.
     navigate("/dashboard");
   };
 
@@ -61,6 +88,10 @@ function Register() {
 
             <div className="max-w-md">
 
+              <div className="text-7xl mb-6">
+                🤡
+              </div>
+
               <h2 className="text-4xl font-bold leading-tight">
                 Start your journey
                 <br />
@@ -75,17 +106,17 @@ function Register() {
 
             </div>
 
-            {/* Penny Tip */}
+            {/* Bottom Message */}
 
             <div className="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/10">
 
               <p className="text-sm text-purple-100">
-                Penny's tip
+                💡 Penny's tip
               </p>
 
               <p className="mt-2 font-medium">
-                Understanding where your money goes
-                is the first step toward managing it better.
+                The best time to start managing your money
+                is today.
               </p>
 
             </div>
@@ -102,7 +133,7 @@ function Register() {
 
             {/* Mobile Logo */}
 
-            <div className="flex lg:hidden items-center gap-3 mb-10">
+            <div className="flex lg:hidden items-center gap-3 mb-8">
 
               <img
                 src={logo}
@@ -111,6 +142,7 @@ function Register() {
               />
 
               <div>
+
                 <h1 className="font-bold text-xl">
                   PennyWise
                 </h1>
@@ -118,13 +150,14 @@ function Register() {
                 <p className="text-xs text-gray-500">
                   Smart Finance
                 </p>
+
               </div>
 
             </div>
 
             {/* Heading */}
 
-            <div className="mb-8">
+            <div className="mb-7">
 
               <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">
                 Create your account
@@ -136,11 +169,11 @@ function Register() {
 
             </div>
 
-            {/* Form */}
+            {/* Register Form */}
 
             <form
               onSubmit={handleSubmit}
-              className="space-y-5"
+              className="space-y-4"
             >
 
               {/* Name */}
@@ -160,6 +193,9 @@ function Register() {
 
                   <input
                     type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
                     placeholder="Your name"
                     required
                     className="
@@ -200,6 +236,9 @@ function Register() {
 
                   <input
                     type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
                     placeholder="you@example.com"
                     required
                     className="
@@ -240,6 +279,9 @@ function Register() {
 
                   <input
                     type={showPassword ? "text" : "password"}
+                    name="password"
+                    value={formData.password}
+                    onChange={handleChange}
                     placeholder="Create a password"
                     required
                     className="
@@ -299,6 +341,9 @@ function Register() {
 
                   <input
                     type={showConfirmPassword ? "text" : "password"}
+                    name="confirmPassword"
+                    value={formData.confirmPassword}
+                    onChange={handleChange}
                     placeholder="Confirm your password"
                     required
                     className="
@@ -343,27 +388,6 @@ function Register() {
 
               </div>
 
-              {/* Terms */}
-
-              <div className="flex items-start gap-2">
-
-                <input
-                  id="terms"
-                  type="checkbox"
-                  required
-                  className="w-4 h-4 mt-1 accent-[#6D5DFC]"
-                />
-
-                <label
-                  htmlFor="terms"
-                  className="text-sm text-gray-600 leading-5"
-                >
-                  I agree to the PennyWise terms and
-                  privacy policy.
-                </label>
-
-              </div>
-
               {/* Submit */}
 
               <button
@@ -371,6 +395,7 @@ function Register() {
                 className="
                   w-full
                   h-13
+                  mt-2
                   rounded-xl
                   bg-gradient-to-r
                   from-[#5B4CF0]
@@ -391,9 +416,9 @@ function Register() {
 
             </form>
 
-            {/* Login Link */}
+            {/* Login */}
 
-            <p className="text-center text-sm text-gray-500 mt-8">
+            <p className="text-center text-sm text-gray-500 mt-7">
 
               Already have an account?{" "}
 

@@ -1,74 +1,117 @@
 import {
-  PieChart,
-  Pie,
-  Cell,
-  Tooltip,
-  ResponsiveContainer,
-  Legend,
+PieChart,
+Pie,
+Cell,
+Tooltip,
+Legend,
+ResponsiveContainer,
 } from "recharts";
 
-const data = [
-  { name: "Food", value: 3500 },
-  { name: "Transport", value: 2000 },
-  { name: "Shopping", value: 1800 },
-  { name: "Bills", value: 2200 },
-  { name: "Entertainment", value: 1000 },
-];
-
-const COLORS = [
-  "#5B4CF0",
-  "#3B82F6",
-  "#10B981",
-  "#F59E0B",
-  "#EF4444",
-];
+import { useTheme } from "../../context/ThemeContext";
+import { useExpenses } from "../../context/ExpenseContext";
 
 function CategoryChart() {
-  return (
-    <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+const { darkMode } = useTheme();
+const { expenses = [] } = useExpenses();
 
-      <div className="mb-4">
-        <h2 className="text-lg font-semibold text-gray-800">
-          Spending by Category
-        </h2>
+const data = expenses.reduce((categories, expense) => {
+const existing = categories.find(
+(item) => item.name === expense.category
+);
 
-        <p className="text-sm text-gray-500 mt-1">
-          Where your money is going
-        </p>
-      </div>
 
-      <div className="w-full h-[320px]">
-        <ResponsiveContainer width="100%" height="100%">
-          <PieChart>
+if (existing) {
+  existing.value += Number(expense.amount || 0);
+} else {
+  categories.push({
+    name: expense.category,
+    value: Number(expense.amount || 0),
+  });
+}
 
-            <Pie
-              data={data}
-              dataKey="value"
-              nameKey="name"
-              cx="50%"
-              cy="45%"
-              innerRadius={65}
-              outerRadius={100}
-              paddingAngle={3}
-            >
-              {data.map((entry, index) => (
-                <Cell
-                  key={`cell-${index}`}
-                  fill={COLORS[index % COLORS.length]}
-                />
-              ))}
-            </Pie>
+return categories;
 
-            <Tooltip />
 
-            <Legend />
+}, []);
 
-          </PieChart>
-        </ResponsiveContainer>
-      </div>
+const LIGHT_COLORS = [
+"#3B82F6",
+"#10B981",
+"#F59E0B",
+"#EF4444",
+"#8B5CF6",
+];
 
-    </div>
-  );
+const DARK_COLORS = [
+"#22D3EE",
+"#A78BFA",
+"#FACC15",
+"#FB7185",
+"#C084FC",
+];
+
+const COLORS = darkMode ? DARK_COLORS : LIGHT_COLORS;
+
+return ( <div className="bg-white dark:bg-[#182152] p-6 rounded-xl shadow-lg">
+
+
+  <h2
+    className="
+      text-xl
+      font-bold
+      mb-4
+      text-gray-800
+      dark:text-[#A78BFA]
+      transition-colors
+      duration-300
+    "
+  >
+    Expense by Category
+  </h2>
+
+  <div className="w-full h-[350px]">
+
+    <ResponsiveContainer width="100%" height="100%">
+
+      <PieChart>
+
+        <Pie
+          data={data}
+          cx="50%"
+          cy="50%"
+          innerRadius={90}
+          outerRadius={120}
+          paddingAngle={2}
+          dataKey="value"
+        >
+
+          {data.map((entry, index) => (
+            <Cell
+              key={`cell-${index}`}
+              fill={COLORS[index % COLORS.length]}
+            />
+          ))}
+
+        </Pie>
+
+        <Tooltip />
+
+        <Legend
+          wrapperStyle={{
+            color: darkMode ? "#D9DCFF" : "#374151",
+          }}
+        />
+
+      </PieChart>
+
+    </ResponsiveContainer>
+
+  </div>
+
+</div>
+
+
+);
 }
 
 export default CategoryChart;

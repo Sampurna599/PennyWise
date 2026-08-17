@@ -60,10 +60,7 @@ function Login() {
 
             <div className="max-w-md">
 
-              <div className="text-7xl mb-6">
-                
-              </div>
-
+              
               <h2 className="text-4xl font-bold leading-tight">
                 Make every penny
                 <br />
